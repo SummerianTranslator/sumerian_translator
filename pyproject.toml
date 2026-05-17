@@ -1,0 +1,53 @@
+[project]
+name = "sumerianlanguagetranslator"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12, <3.14"
+dependencies = [
+    "accelerate>=1.13.0",
+    "datasets>=2.14.4",
+    "evaluate>=0.4.6",
+    "jupyter>=1.1.1",
+    "numpy>=2.3.5",
+    "pandas>=3.0.3",
+    "pyarrow<21",
+    "pyyaml>=6.0.3",
+    "sacrebleu>=2.5.1",
+    "sentencepiece>=0.2.1",
+    "torch>=2.11.0",
+    "torchaudio>=2.11.0",
+    "torchvision>=0.26.0",
+    "transformers>=4.57.6",
+]
+
+authors = [
+    {name = "Maxim Partin", email = "max.physmath.05@gmail.com"},
+    {name = "Michael Gadiev", email = "migadiev@edu.hse.ru"}
+]
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu126" },
+]
+torchaudio = [
+    { index = "pytorch-cu126" },
+]
+torchvision = [
+    { index = "pytorch-cu126" },
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.12",
+]
